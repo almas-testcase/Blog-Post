@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Filter Section -->
+<div class="container my-4 d-flex flex-wrap justify-content-space-around">
+
+     <div class='col-2'  style="padding:10px; margin:4px auto; background-color:grey";>
+
+          {% for b in blog %}
+               &diams;
+                <a  style="color: black;  font-weight: bold;" href="{% url 'filtered_blog'  b.slug %}"> {{b.blog_name}} </a>
+                <br>
+          {% endfor %}
+
+     </div>
+     <div class="col-10 d-flex flex-wrap justify-content-around gap-3" style="padding:20px; margin:5px auto; background-color:yellow;">
+
+        {% if filtered_posts %}
+              {% for post in filtered_posts %} 
+                <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">{{post.title}}</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">{{post.created_at}}</h6>
+                    <p class="card-text">{{post.content}}</p>
+                    <a href="#" class="card-link">Submit</a>
+                </div>
+                </div>
+              {% endfor %}
+        {% else %}
+                  <h3 style="color:blue ; text-align:center ; ">No post is available.</h3>
+        {% endif %}
+
+     </div>
+ 
+</div>
+
+<!-- All Posts Section -->
+<hr>
+<div class="container my-5">
+  <h4 class="text-center mb-4" style="font-size:50px ; color:rgb(8, 55, 227)">All Blog Posts</h4>
+  <div class="d-flex flex-wrap gap-3 justify-content-center">
+    {% for p in all_posts %}
+
+      <div class="card" style="width: 18rem;">
+        <img src="{{p.image.url}}" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">{{ p.title }} </h5>
+            <p class="card-text">{{ p.content | truncatewords:15 }}</p>
+            <a href="#" class="btn btn-primary">{{ p.created_at }}</a>
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+
+
+    <footer class="text-white pt-4 pb-3 mt-5 mb-0" style="background-color:rgb(50, 133, 235)">
+    <div class="container">
+        <div class="row">
+        <div class="col-md-4 mb-3">
+            <h5>About Us</h5>
+            <p>We share stories, blogs, and inspiration. Join us in exploring ideas that matter.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+            <li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="{% url 'blog' %}" class="text-white text-decoration-none">Blog</a></li>
+            <li><a href="{% url 'post' %}" class="text-white text-decoration-none">Post</a></li>
+            <li><a href="{% url 'profile' %}" class="text-white text-decoration-none">Profile</a></li>
+            </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h5>Follow Us</h5>
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i> Facebook</a><br>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i> Twitter</a><br>
+            <a href="#" class="text-white"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+        </div>
+        <hr class="border-light">
+        <div class="text-center">
+        <p class="mb-0">&copy; {{ current_year }} YourWebsite. All rights reserved.</p>
+        </div>
+    </div>
+    </footer>
+{% endblock %}

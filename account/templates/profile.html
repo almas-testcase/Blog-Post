@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+
+    {% if messages %}
+        {% for message in messages %}
+           <p class="alert alert-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+     <h2 style="text-align:center; color:white; background-color:rgb(109, 152, 222); padding:40px">Welcome!  {{user.username}} to the Profile.</h2>
+
+    <!-- All Posts Section -->
+    <div class="container my-5" style="background-color: rgb(106, 68, 233); padding:20px;">
+        <h4 class="text-center mb-4" style="font-size:50px ; color:rgb(8, 55, 227)">All Blog Posts</h4>
+        <div class="d-flex flex-wrap gap-3 justify-content-center ">
+
+            {% for p in all_posts %}
+              <div class="card" style="width: 18rem;">
+                  <img src="{{p.image.url}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-decoration:none"><a href="{% url 'post_details' p.id %}" style="text-decoration: none;"> {{ p.title }} </a></h5>
+                        <p class="card-text">{{ p.content | truncatewords:15 }}</p>
+                        <a href="#" class="btn btn-primary">{{ p.created_at }}</a>
+                        <div class="d-flex gap-3 mt-3">
+                             <a class="btn btn-warning" href="{% url 'edit_post' p.id %}">Edit</a>
+                             <a class="btn btn-danger" href="{% url 'delete_post' p.id %}">Delete</a>
+                        </div>
+                    </div>
+              </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center flex-wrap gap-5 p-5 align-items-center">
+    <a class="btn btn-danger" href="{% url 'change_pass' %}">change password with old password</a>
+    <a class="btn btn-warning" href="{% url 'set_pass' %}">change password without old password</a>
+    </div>
+
+{% endblock %}
